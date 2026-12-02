@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduPlan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<!-- A classe "pagina-dashboard" deixa a página ESCONDIDA até o JavaScript
+     confirmar que existe alguém logado (veja o dashboard.js) -->
+<body class="pagina-dashboard">
+
+    <!-- ===================== BARRA DE CIMA ===================== -->
+    <header class="dash-topo">
+        <div class="container dash-topo-inner">
+            <a href="index.html" class="dash-logo">EDUPLAN</a>
+
+            <!-- Nome do professor + botão Sair -->
+            <div class="dash-usuario">
+                <span class="material-symbols-outlined">account_circle</span>
+                <!-- O JavaScript escreve o nome aqui -->
+                <span id="nome-topo"></span>
+                <!-- type="button" = botão comum, não envia formulário -->
+                <button type="button" class="btn btn-entrar" id="btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== CONTEÚDO DO DASHBOARD ===================== -->
+    <main class="container dash">
+
+        <!-- Saudação. O <span> vazio recebe o nome vindo do Supabase -->
+        <h1>Olá, <span id="nome-usuario"></span>!</h1>
+        <p class="dash-subtitulo">Aqui está o resumo do seu dia.</p>
+
+        <!-- Três cartões de resumo. Por enquanto os números são fixos (0).
+             Nas próximas etapas eles virão do banco de dados -->
+        <div class="dash-cards">
+            <article class="dash-card">
+                <span class="material-symbols-outlined">description</span>
+                <div>
+                    <strong>0</strong>
+                    <p>Planos de aula</p>
+                </div>
+            </article>
+            <article class="dash-card">
+                <span class="material-symbols-outlined">assignment</span>
+                <div>
+                    <strong>0</strong>
+                    <p>Atividades salvas</p>
+                </div>
+            </article>
+            <article class="dash-card">
+                <span class="material-symbols-outlined">checklist</span>
+                <div>
+                    <strong>0</strong>
+                    <p>Pendências</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Dados da conta: mostram que as informações vieram mesmo do Supabase -->
+        <section class="dash-box">
+            <h2>Seus dados</h2>
+            <ul class="dash-dados">
+                <li><strong>E-mail:</strong> <span id="email-usuario"></span></li>
+                <li><strong>Onde leciona:</strong> <span id="nivel-usuario"></span></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ===================== SCRIPTS (NOVO) =====================
+         A ORDEM IMPORTA! Cada arquivo usa algo do arquivo anterior:
+         1. A biblioteca oficial do Supabase (vem da internet)
+         2. supabase.js: cria a conexão com o NOSSO projeto
+         3. O JavaScript desta página, que usa a conexão -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>

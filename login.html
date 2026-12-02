@@ -45,9 +45,9 @@
                 <h1>Entrar</h1>
                 <p class="acesso-subtitulo">Acesse sua conta do EduPlan.</p>
 
-                <!-- Por enquanto a tela é ESTÁTICA (só HTML e CSS): o formulário ainda não envia
-                     os dados para lugar nenhum. Isso virá depois, com o servidor (backend) -->
-                <form class="acesso-form">
+                <!-- NOVO: o formulário agora tem um "id".
+                     É por ele que o login.js encontra o formulário e envia os dados ao Supabase -->
+                <form class="acesso-form" id="form-login">
 
                     <!-- O "for" do label é IGUAL ao "id" do campo -->
                     <label for="email">E-mail</label>
@@ -59,7 +59,9 @@
 
                     <!-- Linha com "Lembrar de mim" (esquerda) e "Esqueci minha senha" (direita) -->
                     <div class="acesso-opcoes">
-                        <!-- O <label> em volta do checkbox: clicar no texto também marca a caixinha -->
+                        <!-- O <label> em volta do checkbox: clicar no texto também marca a caixinha.
+                             Obs.: o Supabase já mantém a pessoa logada no navegador,
+                             então por enquanto este checkbox é só visual -->
                         <label class="checkbox">
                             <input type="checkbox" id="lembrar">
                             Lembrar de mim
@@ -67,8 +69,11 @@
                         <a href="#">Esqueci minha senha</a>
                     </div>
 
-                    <!-- Reaproveitamos as classes de botão do site -->
-                    <button type="submit" class="btn btn-primario btn-grande">Entrar</button>
+                    <!-- NOVO: o botão ganhou um "id" para o JavaScript trocar o texto para "Entrando..." -->
+                    <button type="submit" class="btn btn-primario btn-grande" id="btn-entrar">Entrar</button>
+
+                    <!-- NOVO: parágrafo vazio onde o JavaScript escreve os avisos (ex.: senha errada) -->
+                    <p class="form-aviso" id="form-aviso"></p>
                 </form>
 
                 <p class="acesso-trocar">
@@ -78,5 +83,13 @@
         </section>
     </main>
 
+    <!-- ===================== SCRIPTS (NOVO) =====================
+         A ORDEM IMPORTA! Cada arquivo usa algo do arquivo anterior:
+         1. A biblioteca oficial do Supabase (vem da internet)
+         2. supabase.js: cria a conexão com o NOSSO projeto
+         3. O JavaScript desta página, que usa a conexão -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="./js/login.js"></script>
 </body>
 </html>

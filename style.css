@@ -1310,3 +1310,179 @@ section {
         padding: 32px 20px;
     }
 }
+
+
+/* =====================================================================
+   AVISOS E BOTÕES DESLIGADOS (NOVO) — usados no login e no cadastro
+   ===================================================================== */
+
+/* Aviso de ERRO em vermelho. A classe "erro" é colocada pelo JavaScript */
+.form-aviso.erro {
+    color: #DC2626;
+}
+
+/* Botão desligado (disabled) enquanto esperamos a resposta do Supabase */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed; /* Cursor de "proibido" */
+}
+
+
+/* =====================================================================
+   DASHBOARD (NOVO) — usado em dashboard.html
+   ===================================================================== */
+
+/* A página começa ESCONDIDA. O dashboard.js coloca a classe "carregado"
+   no <body> só depois de confirmar que existe alguém logado */
+.pagina-dashboard {
+    visibility: hidden;
+    background-color: var(--fundo-suave);
+    min-height: 100vh;
+}
+
+.pagina-dashboard.carregado {
+    visibility: visible;
+}
+
+/* ---------- Barra de cima ---------- */
+
+.dash-topo {
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Logo na esquerda, usuário na direita (Flexbox) */
+.dash-topo-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.dash-logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    text-decoration: none;
+}
+
+.dash-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--azul-marinho);
+}
+
+.dash-usuario > .material-symbols-outlined {
+    font-size: 28px;
+    color: var(--azul-escuro);
+}
+
+/* Espaço entre o ícone e a palavra "Sair" dentro do botão */
+.dash-usuario .btn {
+    gap: 6px;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.dash {
+    padding-top: 40px;
+    padding-bottom: 64px;
+}
+
+.dash h1 {
+    font-size: 30px;
+    color: var(--azul-marinho);
+}
+
+.dash-subtitulo {
+    color: var(--texto-secundario);
+    margin-bottom: 32px;
+}
+
+/* Grid com 3 cartões do mesmo tamanho */
+.dash-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+/* Cartão: ícone e texto lado a lado */
+.dash-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Ícone dentro de um quadrado azul clarinho */
+.dash-card .material-symbols-outlined {
+    font-size: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dash-card strong {
+    display: block;
+    font-size: 26px;
+    color: var(--azul-marinho);
+}
+
+.dash-card p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* Caixa branca "Seus dados" */
+.dash-box {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.dash-box h2 {
+    font-size: 18px;
+    color: var(--azul-marinho);
+    margin-bottom: 12px;
+}
+
+.dash-dados {
+    list-style: none;
+    color: var(--texto-secundario);
+    line-height: 2;
+}
+
+.dash-dados strong {
+    color: var(--texto-principal);
+}
+
+/* ---------- Dashboard no celular ---------- */
+
+@media (max-width: 768px) {
+    /* Cartões um embaixo do outro */
+    .dash-cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* No celular, esconde o nome no topo (ele já aparece na saudação) */
+    #nome-topo {
+        display: none;
+    }
+
+    .dash h1 {
+        font-size: 24px;
+    }
+}
