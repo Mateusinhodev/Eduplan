@@ -1,67 +1,99 @@
 // =========================================================
-// DASHBOARD.JS — Tela inicial do professor logado
+// DASHBOARD.JS — Código que é SÓ do Dashboard
 // (usado em dashboard.html)
+//
+// A proteção da página, o botão Sair e o menu do celular estão
+// no painel.js, que é comum a todas as páginas do professor.
+// Aqui fica só o que é exclusivo do Dashboard: o calendário.
 // =========================================================
 
 
-// ---------------------------------------------------------
-// 1. SELECIONAR OS ELEMENTOS DA PÁGINA
-// ---------------------------------------------------------
-const campoNome = document.querySelector("#nome-usuario");
-const campoNomeTopo = document.querySelector("#nome-topo");
-const campoEmail = document.querySelector("#email-usuario");
-const campoNivel = document.querySelector("#nivel-usuario");
-const botaoSair = document.querySelector("#btn-sair");
+// =========================================================
+// CALENDÁRIO
+// Em vez de escrever 30 dias à mão no HTML, o JavaScript monta
+// o mês sozinho. As setas trocam para o mês anterior ou o seguinte.
+// =========================================================
 
+// 1. Seleciona os elementos do calendário
+const tituloCalendario = document.querySelector("#calendario-titulo");
+const diasCalendario = document.querySelector("#calendario-dias");
+const botaoMesAnterior = document.querySelector("#mes-anterior");
+const botaoMesSeguinte = document.querySelector("#mes-seguinte");
 
-// ---------------------------------------------------------
-// 2. CARREGAR OS DADOS DE QUEM ESTÁ LOGADO
-// Esta função faz duas coisas:
-//   - PROTEGE a página: se ninguém estiver logado, manda para o login;
-//   - MOSTRA o nome, o e-mail e o nível do professor.
-// ---------------------------------------------------------
-async function carregarDashboard() {
+// 2. Lista com os nomes dos meses.
+//     ATENÇÃO: no JavaScript os meses começam em 0 (janeiro = 0, dezembro = 11)
+const nomesDosMeses = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+];
 
-    // 2.1 Pergunta ao Supabase: "quem está logado agora?"
-    const { data } = await supabaseClient.auth.getUser();
-    const usuario = data.user;
+// 3. Guarda a data de hoje e o mês que está aparecendo na tela.
+//     Usamos "let" (e não "const") porque estes valores vão MUDAR
+//     quando o usuário clicar nas setas.
+const hoje = new Date();
+let mesMostrado = hoje.getMonth();    // ex.: 11 (dezembro)
+let anoMostrado = hoje.getFullYear(); // ex.: 2026
 
-    // 2.2 Se NÃO tem ninguém logado (usuario é null), volta para o login.
-    //     Assim, quem digitar "dashboard.html" sem entrar não vê a página.
-    if (!usuario) {
-        window.location.href = "login.html";
-        return;
+// 4. Função que desenha o calendário do mês que está em mesMostrado
+function desenharCalendario() {
+
+    // Escreve o título, ex.: "Dezembro 2026"
+    tituloCalendario.textContent = nomesDosMeses[mesMostrado] + " " + anoMostrado;
+
+    // Apaga os dias do mês anterior antes de desenhar os novos
+    diasCalendario.innerHTML = "";
+
+    // Em que dia da semana o mês começa? (0 = domingo ... 6 = sábado)
+    const primeiroDiaDaSemana = new Date(anoMostrado, mesMostrado, 1).getDay();
+
+    // Quantos dias o mês tem?
+    // Truque: o "dia 0" do mês seguinte é o último dia deste mês
+    const totalDeDias = new Date(anoMostrado, mesMostrado + 1, 0).getDate();
+
+    // Espaços vazios antes do dia 1, para ele cair na coluna certa
+    for (let i = 0; i < primeiroDiaDaSemana; i++) {
+        diasCalendario.appendChild(document.createElement("span"));
     }
 
-    // 2.3 Pega os dados que salvamos no cadastro (options.data).
-    //     Eles ficam guardados em "user_metadata".
-    const nome = usuario.user_metadata.nome;
-    const nivel = usuario.user_metadata.nivel;
+    // Cria os dias: 1, 2, 3... até o último
+    for (let dia = 1; dia <= totalDeDias; dia++) {
+        const elementoDia = document.createElement("span"); // cria um <span> novo
+        elementoDia.textContent = dia;
 
-    // 2.4 Escreve os dados na tela
-    campoNome.textContent = nome;
-    campoNomeTopo.textContent = nome;
-    campoEmail.textContent = usuario.email;
-    campoNivel.textContent = nivel;
+        // Se for o dia de hoje (mesmo dia, mês e ano), ganha a bolinha azul
+        if (dia === hoje.getDate() && mesMostrado === hoje.getMonth() && anoMostrado === hoje.getFullYear()) {
+            elementoDia.classList.add("hoje");
+        }
 
-    // 2.5 Só agora mostramos a página (ela começa escondida no CSS).
-    //     Isso evita que alguém veja o dashboard "piscar" antes de ser
-    //     mandado de volta ao login.
-    document.body.classList.add("carregado");
+        diasCalendario.appendChild(elementoDia); // coloca o dia dentro da grade
+    }
 }
 
-// Chama (executa) a função assim que a página abre
-carregarDashboard();
+// 5. Seta da esquerda: volta um mês
+botaoMesAnterior.addEventListener("click", function () {
+    mesMostrado = mesMostrado - 1;
 
+    // Se passou de janeiro (0) para trás, vai para dezembro do ano anterior
+    if (mesMostrado < 0) {
+        mesMostrado = 11;
+        anoMostrado = anoMostrado - 1;
+    }
 
-// ---------------------------------------------------------
-// 3. BOTÃO SAIR (LOGOUT)
-// ---------------------------------------------------------
-botaoSair.addEventListener("click", async function () {
-
-    // 3.1 Pede ao Supabase para encerrar a sessão (o login)
-    await supabaseClient.auth.signOut();
-
-    // 3.2 Volta para a tela de login
-    window.location.href = "login.html";
+    desenharCalendario();
 });
+
+// 6. Seta da direita: avança um mês
+botaoMesSeguinte.addEventListener("click", function () {
+    mesMostrado = mesMostrado + 1;
+
+    // Se passou de dezembro (11) para frente, vai para janeiro do ano seguinte
+    if (mesMostrado > 11) {
+        mesMostrado = 0;
+        anoMostrado = anoMostrado + 1;
+    }
+
+    desenharCalendario();
+});
+
+// 7. Desenha o calendário pela primeira vez, quando a página abre
+desenharCalendario();

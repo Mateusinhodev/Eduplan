@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades | EduPlan</title>
+
+    <!-- style.css: as variáveis de cor e os botões do site.
+         painel.css: o visual de TODAS as páginas do professor (menu lateral, cartões...) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="painel.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<!-- "pagina-dashboard" deixa a página ESCONDIDA até o JavaScript
+     confirmar que existe alguém logado (regra que está no style.css) -->
+<body class="pagina-dashboard">
+
+    <!-- O menu lateral e a barra de cima são IGUAIS aos do dashboard.html.
+         Só muda qual link do menu tem a classe "ativo". -->
+    <div class="painel-layout">
+
+        <!-- ===================================================
+             1. MENU LATERAL (SIDEBAR)
+             <aside> = conteúdo que fica "ao lado" do principal
+             =================================================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <a href="index.html" class="sidebar-logo">
+                <span class="material-symbols-outlined">menu_book</span>
+                <div>
+                    <strong>EduPlan</strong>
+                    <small>Gestão Pedagógica</small>
+                </div>
+            </a>
+
+            <!-- Botão ✕ para fechar o menu. Só aparece no celular (veja o CSS) -->
+            <button type="button" class="botao-icone sidebar-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Menu de navegação. <nav> = tag semântica para menus.
+                 As páginas que ainda não existem estão com href="#".
+                 A classe "ativo" marca a página em que estamos -->
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><span class="material-symbols-outlined">dashboard</span> Dashboard</a></li>
+                    <li><a href="disciplinas.html"><span class="material-symbols-outlined">book_2</span> Disciplinas</a></li>
+                    <li><a href="atividades.html" class="ativo"><span class="material-symbols-outlined">assignment</span> Atividades</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">description</span> Planos de Aula</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">group</span> Turmas</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">calendar_month</span> Calendário</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">folder</span> Recursos</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">bar_chart</span> Relatórios</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">target</span> BNCC</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">settings</span> Configurações</a></li>
+                </ul>
+            </nav>
+
+            <!-- Rodapé do menu: quem está logado + botão Sair.
+                 Os <span> vazios recebem os dados do Supabase (veja dashboard.js) -->
+            <div class="sidebar-rodape">
+                <div class="sidebar-usuario">
+                    <span class="avatar" id="avatar-sidebar">?</span>
+                    <div>
+                        <strong id="nome-sidebar"></strong>
+                        <small id="email-sidebar"></small>
+                    </div>
+                </div>
+
+                <!-- type="button" = botão comum (não envia formulário) -->
+                <button type="button" class="sidebar-sair" id="btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+
+        <!-- ===================================================
+             2. ÁREA DE CONTEÚDO
+             =================================================== -->
+        <div class="area">
+
+            <!-- ---------- Barra de cima ---------- -->
+            <header class="barra-topo">
+                <!-- Botão ☰: no celular, abre e fecha o menu lateral -->
+                <button type="button" class="botao-icone" id="btn-menu-lateral" aria-label="Abrir menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <!-- Campo de busca (por enquanto só visual) -->
+                <label class="busca">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="search" placeholder="Buscar (atividades...)">
+                </label>
+
+                <!-- Notificações e avatar, empurrados para a direita -->
+                <div class="barra-topo-direita">
+                    <button type="button" class="botao-icone notificacao" aria-label="Notificações">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <!-- A bolinha vermelha com o número -->
+                        <span class="notificacao-numero">3</span>
+                    </button>
+                    <span class="avatar" id="avatar-topo">?</span>
+                </div>
+            </header>
+
+            <!-- ---------- Conteúdo principal ---------- -->
+            <main class="painel">
+
+                <!-- Cabeçalho da página: título na esquerda, botão na direita -->
+                <div class="pagina-topo">
+                    <div>
+                        <h1>Atividades</h1>
+                        <p>Gerencie todas as suas atividades</p>
+                    </div>
+                    <a href="#" class="btn btn-primario">
+                        <span class="material-symbols-outlined">add</span>
+                        Nova Atividade
+                    </a>
+                </div>
+
+                <!-- ===== FILTROS =====
+                     Por enquanto são só visuais. Fazer eles funcionarem com
+                     JavaScript é um ótimo desafio para a próxima etapa! -->
+                <div class="filtros">
+                    <!-- <select> = lista de opções. aria-label descreve o campo
+                         para leitores de tela, já que ele não tem <label> visível -->
+                    <select aria-label="Filtrar por disciplina">
+                        <option>Todas as Disciplinas</option>
+                        <option>Banco de Dados</option>
+                        <option>Programação Web</option>
+                        <option>Algoritmos</option>
+                        <option>Redes de Computadores</option>
+                        <option>Sistemas Operacionais</option>
+                    </select>
+
+                    <select aria-label="Filtrar por status">
+                        <option>Todos os Status</option>
+                        <option>Pendente</option>
+                        <option>Em andamento</option>
+                        <option>Concluída</option>
+                    </select>
+
+                    <!-- Mesma busca da barra de cima (classe .busca) -->
+                    <label class="busca">
+                        <span class="material-symbols-outlined">search</span>
+                        <input type="search" placeholder="Buscar atividades...">
+                    </label>
+
+                    <button type="button" class="botao-icone" aria-label="Mais filtros">
+                        <span class="material-symbols-outlined">tune</span>
+                    </button>
+                </div>
+
+                <!-- ===== TABELA =====
+                     <table> = tabela. Dentro dela:
+                     <thead> = cabeçalho (os títulos das colunas)
+                     <tbody> = corpo (as linhas com os dados)
+                     <tr> = uma linha; <th> = célula de título; <td> = célula comum.
+                     A <div class="tabela-caixa"> em volta cria a rolagem
+                     para o lado no celular, para a tabela não sair da tela -->
+                <div class="tabela-caixa">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>Atividade</th>
+                                <th>Disciplina</th>
+                                <th>Turma</th>
+                                <th>Status</th>
+                                <th>Prazo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Cada <tr> é uma atividade. A cor do status vem da
+                                 segunda classe da etiqueta: laranja, verde ou nenhuma (azul) -->
+                            <tr>
+                                <td>Modelagem do Banco de Dados</td>
+                                <td>Banco de Dados</td>
+                                <td>3º Ano</td>
+                                <td><span class="etiqueta laranja">Pendente</span></td>
+                                <td>16/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Normalização de Dados</td>
+                                <td>Banco de Dados</td>
+                                <td>3º Ano</td>
+                                <td><span class="etiqueta laranja">Pendente</span></td>
+                                <td>17/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Consultas SQL Básicas</td>
+                                <td>Banco de Dados</td>
+                                <td>3º Ano</td>
+                                <td><span class="etiqueta verde">Concluída</span></td>
+                                <td>18/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Introdução ao HTML</td>
+                                <td>Programação Web</td>
+                                <td>2º Ano</td>
+                                <td><span class="etiqueta laranja">Pendente</span></td>
+                                <td>20/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Estrutura de Repetição</td>
+                                <td>Algoritmos</td>
+                                <td>1º Ano</td>
+                                <td><span class="etiqueta">Em andamento</span></td>
+                                <td>21/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Endereçamento IP</td>
+                                <td>Redes de Computadores</td>
+                                <td>3º Ano</td>
+                                <td><span class="etiqueta laranja">Pendente</span></td>
+                                <td>22/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Processos no SO</td>
+                                <td>Sistemas Operacionais</td>
+                                <td>2º Ano</td>
+                                <td><span class="etiqueta laranja">Pendente</span></td>
+                                <td>23/05/2024</td>
+                                <td>
+                                    <div class="acoes">
+                                        <button type="button" class="botao-icone" aria-label="Ver"><span class="material-symbols-outlined">visibility</span></button>
+                                        <button type="button" class="botao-icone" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                        <button type="button" class="botao-icone excluir" aria-label="Excluir"><span class="material-symbols-outlined">delete</span></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Rodapé da tabela: contagem na esquerda, páginas na direita -->
+                <div class="tabela-rodape">
+                    <p class="contagem">Mostrando 1 a 7 de 28 atividades</p>
+
+                    <ul class="paginacao">
+                        <li><a href="#" aria-label="Página anterior"><span class="material-symbols-outlined">chevron_left</span></a></li>
+                        <li><a href="#" class="ativo">1</a></li>
+                        <li><a href="#">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">4</a></li>
+                        <li><a href="#" aria-label="Próxima página"><span class="material-symbols-outlined">chevron_right</span></a></li>
+                    </ul>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPTS =====================
+         A ORDEM IMPORTA! Cada arquivo usa algo do arquivo anterior:
+         1. A biblioteca oficial do Supabase (vem da internet)
+         2. supabase.js: cria a conexão com o NOSSO projeto
+         3. painel.js: proteção da página, Sair e menu (comum a todas as páginas)
+         Esta página ainda não tem JavaScript próprio. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="./js/painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disciplinas | EduPlan</title>
+
+    <!-- style.css: as variáveis de cor e os botões do site.
+         painel.css: o visual de TODAS as páginas do professor (menu lateral, cartões...) -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="painel.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<!-- "pagina-dashboard" deixa a página ESCONDIDA até o JavaScript
+     confirmar que existe alguém logado (regra que está no style.css) -->
+<body class="pagina-dashboard">
+
+    <!-- O menu lateral e a barra de cima são IGUAIS aos do dashboard.html.
+         Só muda qual link do menu tem a classe "ativo". -->
+    <div class="painel-layout">
+
+        <!-- ===================================================
+             1. MENU LATERAL (SIDEBAR)
+             <aside> = conteúdo que fica "ao lado" do principal
+             =================================================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <a href="index.html" class="sidebar-logo">
+                <span class="material-symbols-outlined">menu_book</span>
+                <div>
+                    <strong>EduPlan</strong>
+                    <small>Gestão Pedagógica</small>
+                </div>
+            </a>
+
+            <!-- Botão ✕ para fechar o menu. Só aparece no celular (veja o CSS) -->
+            <button type="button" class="botao-icone sidebar-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Menu de navegação. <nav> = tag semântica para menus.
+                 As páginas que ainda não existem estão com href="#".
+                 A classe "ativo" marca a página em que estamos -->
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html"><span class="material-symbols-outlined">dashboard</span> Dashboard</a></li>
+                    <li><a href="disciplinas.html" class="ativo"><span class="material-symbols-outlined">book_2</span> Disciplinas</a></li>
+                    <li><a href="atividades.html"><span class="material-symbols-outlined">assignment</span> Atividades</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">description</span> Planos de Aula</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">group</span> Turmas</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">calendar_month</span> Calendário</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">folder</span> Recursos</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">bar_chart</span> Relatórios</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">target</span> BNCC</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">settings</span> Configurações</a></li>
+                </ul>
+            </nav>
+
+            <!-- Rodapé do menu: quem está logado + botão Sair.
+                 Os <span> vazios recebem os dados do Supabase (veja dashboard.js) -->
+            <div class="sidebar-rodape">
+                <div class="sidebar-usuario">
+                    <span class="avatar" id="avatar-sidebar">?</span>
+                    <div>
+                        <strong id="nome-sidebar"></strong>
+                        <small id="email-sidebar"></small>
+                    </div>
+                </div>
+
+                <!-- type="button" = botão comum (não envia formulário) -->
+                <button type="button" class="sidebar-sair" id="btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+
+        <!-- ===================================================
+             2. ÁREA DE CONTEÚDO
+             =================================================== -->
+        <div class="area">
+
+            <!-- ---------- Barra de cima ---------- -->
+            <header class="barra-topo">
+                <!-- Botão ☰: no celular, abre e fecha o menu lateral -->
+                <button type="button" class="botao-icone" id="btn-menu-lateral" aria-label="Abrir menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <!-- Campo de busca (por enquanto só visual) -->
+                <label class="busca">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="search" placeholder="Buscar (disciplinas, atividades...)">
+                </label>
+
+                <!-- Notificações e avatar, empurrados para a direita -->
+                <div class="barra-topo-direita">
+                    <button type="button" class="botao-icone notificacao" aria-label="Notificações">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <!-- A bolinha vermelha com o número -->
+                        <span class="notificacao-numero">3</span>
+                    </button>
+                    <span class="avatar" id="avatar-topo">?</span>
+                </div>
+            </header>
+
+            <!-- ---------- Conteúdo principal ---------- -->
+            <main class="painel">
+
+                <!-- Cabeçalho da página: título na esquerda, botão na direita -->
+                <div class="pagina-topo">
+                    <div>
+                        <h1>Disciplinas</h1>
+                        <p>Gerencie todas as suas disciplinas</p>
+                    </div>
+                    <!-- Por enquanto o botão é só visual. Numa próxima etapa ele vai
+                         abrir um formulário que salva a disciplina no Supabase -->
+                    <a href="#" class="btn btn-primario">
+                        <span class="material-symbols-outlined">add</span>
+                        Nova Disciplina
+                    </a>
+                </div>
+
+                <!-- Grade de cartões. Cada <article> é uma disciplina.
+                     A segunda classe do ícone (verde, roxo...) escolhe a cor
+                     e o mesmo nome de cor é usado no texto "X atividades" -->
+                <section class="disciplinas-grade">
+
+                    <article class="disciplina-card">
+                        <div class="disciplina-card-topo">
+                            <span class="resumo-icone verde"><span class="material-symbols-outlined">database</span></span>
+                            <button type="button" class="botao-icone" aria-label="Mais opções">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <h2>Banco de Dados</h2>
+                        <p class="turma">3º Ano • Técnico em Informática</p>
+                        <p class="quantidade verde">8 atividades</p>
+                        <p class="atualizacao">Atualizada há 2 dias</p>
+                    </article>
+
+                    <article class="disciplina-card">
+                        <div class="disciplina-card-topo">
+                            <span class="resumo-icone roxo"><span class="material-symbols-outlined">language</span></span>
+                            <button type="button" class="botao-icone" aria-label="Mais opções">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <h2>Programação Web</h2>
+                        <p class="turma">2º Ano • Técnico em Informática</p>
+                        <p class="quantidade roxo">6 atividades</p>
+                        <p class="atualizacao">Atualizada há 1 semana</p>
+                    </article>
+
+                    <article class="disciplina-card">
+                        <div class="disciplina-card-topo">
+                            <span class="resumo-icone laranja"><span class="material-symbols-outlined">code</span></span>
+                            <button type="button" class="botao-icone" aria-label="Mais opções">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <h2>Algoritmos</h2>
+                        <p class="turma">1º Ano • Técnico em Informática</p>
+                        <p class="quantidade laranja">5 atividades</p>
+                        <p class="atualizacao">Atualizada há 3 dias</p>
+                    </article>
+
+                    <article class="disciplina-card">
+                        <div class="disciplina-card-topo">
+                            <span class="resumo-icone azul"><span class="material-symbols-outlined">lan</span></span>
+                            <button type="button" class="botao-icone" aria-label="Mais opções">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <h2>Redes de Computadores</h2>
+                        <p class="turma">3º Ano • Técnico em Informática</p>
+                        <p class="quantidade azul">4 atividades</p>
+                        <p class="atualizacao">Atualizada há 5 dias</p>
+                    </article>
+
+                    <article class="disciplina-card">
+                        <div class="disciplina-card-topo">
+                            <span class="resumo-icone rosa"><span class="material-symbols-outlined">monitoring</span></span>
+                            <button type="button" class="botao-icone" aria-label="Mais opções">
+                                <span class="material-symbols-outlined">more_vert</span>
+                            </button>
+                        </div>
+                        <h2>Sistemas Operacionais</h2>
+                        <p class="turma">2º Ano • Técnico em Informática</p>
+                        <p class="quantidade rosa">3 atividades</p>
+                        <p class="atualizacao">Atualizada há 2 semanas</p>
+                    </article>
+                </section>
+
+                <p class="contagem">Mostrando 5 de 5 disciplinas</p>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPTS =====================
+         A ORDEM IMPORTA! Cada arquivo usa algo do arquivo anterior:
+         1. A biblioteca oficial do Supabase (vem da internet)
+         2. supabase.js: cria a conexão com o NOSSO projeto
+         3. painel.js: proteção da página, Sair e menu (comum a todas as páginas)
+         Esta página ainda não tem JavaScript próprio. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="./js/painel.js"></script>
+</body>
+</html>

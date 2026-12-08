@@ -1,0 +1,657 @@
+/* =====================================================================
+   DASHBOARD.CSS — Visual que é SÓ do dashboard
+   ---------------------------------------------------------------------
+   As cores (variáveis como --azul-escuro) e os botões (.btn) vêm do
+   style.css, que é carregado ANTES deste arquivo no HTML.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   CORES NOVAS (só usadas aqui)
+   --------------------------------------------------------------------- */
+:root {
+    --sidebar-fundo: #0B2A6F;      /* azul do menu lateral */
+    --sidebar-hover: #12388F;      /* azul quando o mouse passa no menu */
+    --verde-claro: #DCFCE7;
+    --laranja: #EA580C;
+    --laranja-claro: #FFEDD5;
+    --roxo: #7C3AED;
+    --roxo-claro: #EDE9FE;
+    --rosa: #DB2777;
+    --rosa-claro: #FCE7F3;
+}
+
+
+/* =====================================================================
+   1. ESTRUTURA DA PÁGINA: menu lateral + área de conteúdo
+   ===================================================================== */
+
+/* Grid com 2 colunas: 240px para o menu e o resto (1fr) para o conteúdo */
+.painel-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh; /* ocupa no mínimo a altura toda da tela */
+}
+
+
+/* =====================================================================
+   2. MENU LATERAL (SIDEBAR)
+   ===================================================================== */
+
+.sidebar {
+    background-color: var(--sidebar-fundo);
+    color: #FFF;
+
+    /* Flexbox em coluna: logo em cima, menu no meio, usuário embaixo */
+    display: flex;
+    flex-direction: column;
+
+    /* "sticky" + altura da tela: o menu fica parado enquanto a página rola */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* ---------- Logo ---------- */
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 20px;
+    color: #FFF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* linha branca bem fraquinha */
+}
+
+.sidebar-logo .material-symbols-outlined {
+    font-size: 34px;
+}
+
+.sidebar-logo strong {
+    display: block;   /* nome em cima, "Gestão Pedagógica" embaixo */
+    font-size: 20px;
+}
+
+.sidebar-logo small {
+    font-size: 12px;
+    color: #BFD0F5;
+}
+
+/* Botão ✕ de fechar: escondido no computador, aparece no celular.
+   Fica preso no canto de cima, à direita, do menu */
+.sidebar-fechar {
+    display: none;
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    color: #FFF;
+}
+
+/* ---------- Links do menu ---------- */
+
+.sidebar nav {
+    flex: 1;          /* ocupa todo o espaço do meio e empurra o usuário para baixo */
+    padding: 16px 12px;
+    overflow-y: auto; /* se a tela for baixinha, o menu ganha rolagem */
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background-color .2s ease;
+}
+
+.sidebar-menu a:hover {
+    background-color: var(--sidebar-hover);
+}
+
+/* A página em que estamos fica com fundo azul forte */
+.sidebar-menu a.ativo {
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    font-weight: 600;
+}
+
+/* ---------- Rodapé do menu: usuário + Sair ---------- */
+
+.sidebar-rodape {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 20px;
+}
+
+.sidebar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.sidebar-usuario strong {
+    display: block;
+    font-size: 14px;
+}
+
+.sidebar-usuario small {
+    font-size: 12px;
+    color: #BFD0F5;
+    word-break: break-all; /* e-mails compridos quebram a linha em vez de sair da caixa */
+}
+
+/* Botão Sair: sem fundo, só ícone e texto */
+.sidebar-sair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: #FFF;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+.sidebar-sair:hover {
+    color: #BFD0F5;
+}
+
+/* ---------- Avatar: círculo com a inicial do nome ---------- */
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* círculo */
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-weight: 700;
+    flex-shrink: 0;     /* nunca encolhe */
+
+    /* centraliza a letra dentro do círculo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =====================================================================
+   3. BARRA DE CIMA
+   ===================================================================== */
+
+.barra-topo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 32px;
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Botão só com ícone (☰, sino, setas do calendário) */
+.botao-icone {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--texto-secundario);
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+}
+
+.botao-icone:hover {
+    background-color: var(--fundo-suave);
+}
+
+/* Campo de busca com a lupa dentro */
+.busca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;            /* cresce para ocupar o espaço... */
+    max-width: 420px;   /* ...mas até 420px */
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--texto-secundario);
+}
+
+.busca input {
+    border: none;
+    outline: none;      /* tira a borda azul do navegador */
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
+}
+
+/* "margin-left: auto" empurra este grupo para a direita */
+.barra-topo-direita {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* O sino precisa ser "relative" para a bolinha ficar presa nele */
+.notificacao {
+    position: relative;
+}
+
+.notificacao-numero {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    font-size: 10px;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =====================================================================
+   4. CONTEÚDO DO PAINEL
+   ===================================================================== */
+
+.painel {
+    padding: 32px;
+}
+
+.saudacao {
+    font-size: 26px;
+    color: var(--azul-marinho);
+}
+
+.saudacao-texto {
+    color: var(--texto-secundario);
+    margin-bottom: 28px;
+}
+
+/* ---------- 4 cartões de resumo ---------- */
+
+/* Grid com 4 colunas iguais */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.resumo-card {
+    display: flex;          /* ícone e texto lado a lado */
+    align-items: center;
+    gap: 16px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.resumo-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+.resumo-numero {
+    display: block;
+    font-size: 28px;
+    color: var(--azul-marinho);
+    line-height: 1.2;
+}
+
+.resumo-legenda {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* Quadrado colorido do ícone. A cor muda com uma segunda classe (azul, verde...) */
+.resumo-icone,
+.item-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resumo-icone .material-symbols-outlined {
+    font-size: 26px;
+}
+
+/* ---------- Linhas com 2 blocos lado a lado ---------- */
+
+.linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Bloco = cartão branco grande (Próximas Atividades, Calendário...) */
+.bloco {
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Título do bloco na esquerda, link "Ver todas" na direita */
+.bloco-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.bloco-topo h2 {
+    font-size: 17px;
+    color: var(--azul-marinho);
+}
+
+.bloco-topo a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+    text-decoration: none;
+}
+
+.bloco-topo a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Listas dos blocos ---------- */
+
+.lista-proximas,
+.lista {
+    list-style: none;
+}
+
+/* Cada item: ícone/data | texto | etiqueta, lado a lado */
+.lista-proximas li,
+.lista li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+/* Linha separando os itens (a partir do 2º): o truque "li + li" */
+.lista-proximas li + li,
+.lista li + li {
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* Texto do meio: ocupa o espaço que sobra (flex: 1) */
+.item-texto {
+    flex: 1;
+    min-width: 0; /* deixa o texto encolher sem estourar a caixa */
+}
+
+.item-texto strong {
+    display: block;
+    font-size: 14px;
+    color: var(--texto-principal);
+}
+
+.item-texto small {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+.item-icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.item-data {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* Caixinha com o dia (15) e o mês (MAI) */
+.data-caixa {
+    width: 48px;
+    text-align: center;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 6px 0;
+    font-size: 11px;
+    color: var(--texto-secundario);
+    flex-shrink: 0;
+}
+
+.data-caixa strong {
+    display: block;
+    font-size: 18px;
+    color: var(--azul-marinho);
+}
+
+/* Etiqueta (pílula). Sem cor extra, ela é azul clarinha */
+.etiqueta {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    white-space: nowrap; /* não quebra o texto em duas linhas */
+}
+
+/* ---------- Classes de cor: fundo clarinho + ícone forte ----------
+   Para trocar a cor de um ícone ou etiqueta, basta trocar a classe no HTML.
+   ATENÇÃO À ORDEM: estas regras ficam DEPOIS de .etiqueta de propósito.
+   Quando duas regras têm a mesma força, vence a que vem por último.
+   Se ficassem antes, a etiqueta "laranja" continuaria azul. */
+.azul    { background-color: var(--azul-claro);    color: var(--azul-escuro); }
+.verde   { background-color: var(--verde-claro);   color: var(--verde); }
+.laranja { background-color: var(--laranja-claro); color: var(--laranja); }
+.roxo    { background-color: var(--roxo-claro);    color: var(--roxo); }
+.rosa    { background-color: var(--rosa-claro);    color: var(--rosa); }
+
+/* ---------- Calendário ---------- */
+
+.calendario-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: var(--azul-marinho);
+}
+
+/* Grade de 7 colunas: uma para cada dia da semana */
+.calendario-grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 4px;
+}
+
+/* Letras D S T Q Q S S */
+.calendario-grade.semana {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    margin-bottom: 6px;
+}
+
+/* Cada dia: um quadradinho com o número centralizado */
+#calendario-dias span {
+    font-size: 13px;
+    width: 34px;        /* largura = altura: assim a bolinha de "hoje" fica redonda */
+    height: 34px;
+    margin: 0 auto;     /* centraliza o quadradinho na coluna */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--texto-principal);
+}
+
+/* O dia de hoje: bolinha azul (a classe "hoje" vem do JavaScript) */
+#calendario-dias span.hoje {
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    font-weight: 700;
+}
+
+.calendario-legenda {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+.calendario-legenda li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Bolinhas da legenda: só a borda colorida */
+.bolinha {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    /* "currentColor" = a mesma cor do texto, que vem da classe verde, laranja... */
+    border: 2px solid currentColor;
+    /* Tira o fundo clarinho das classes de cor. Funciona porque .bolinha
+       vem DEPOIS delas no arquivo */
+    background: none;
+}
+
+/* ---------- Dica do dia ---------- */
+
+/* Ícone, texto e botão lado a lado */
+.dica {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dica-icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--azul-escuro);
+    color: #FFF;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dica-texto {
+    flex: 1;
+}
+
+.dica-texto h2 {
+    font-size: 17px;
+    color: var(--azul-marinho);
+    margin-bottom: 4px;
+}
+
+.dica-texto p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.dica .btn {
+    gap: 6px;
+}
+
+
+/* =====================================================================
+   5. RESPONSIVIDADE
+   ===================================================================== */
+
+/* Botão ☰ só aparece em telas menores */
+#btn-menu-lateral {
+    display: none;
+}
+
+/* Telas até 1200px: cartões de resumo em 2 colunas */
+@media (max-width: 1200px) {
+    .resumo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Telas até 1024px (tablet): menu lateral vira uma "gaveta" escondida */
+@media (max-width: 1024px) {
+    /* Agora só existe uma coluna: o conteúdo */
+    .painel-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* A gaveta fica fixa na tela, mas empurrada para fora (à esquerda) */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        z-index: 200;                  /* fica por cima do conteúdo */
+        transform: translateX(-100%);  /* -100% = escondida fora da tela */
+        transition: transform .3s ease;
+    }
+
+    /* Classe colocada pelo JavaScript: a gaveta entra na tela */
+    .sidebar.aberta {
+        transform: translateX(0);
+    }
+
+    #btn-menu-lateral,
+    .sidebar-fechar {
+        display: flex;
+    }
+
+    /* Os blocos ficam um embaixo do outro */
+    .linha {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+    .barra-topo {
+        padding: 12px 16px;
+    }
+
+    .painel {
+        padding: 20px 16px;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    /* Dica em coluna e o botão na largura toda */
+    .dica {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dica .btn {
+        width: 100%;
+    }
+}

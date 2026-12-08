@@ -4,84 +4,364 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | EduPlan</title>
+
+    <!-- style.css: as variáveis de cor e os botões do site.
+         painel.css: o visual de TODAS as páginas do professor (menu lateral, cartões...) -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="painel.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 </head>
-<!-- A classe "pagina-dashboard" deixa a página ESCONDIDA até o JavaScript
-     confirmar que existe alguém logado (veja o dashboard.js) -->
+<!-- "pagina-dashboard" deixa a página ESCONDIDA até o JavaScript
+     confirmar que existe alguém logado (regra que já está no style.css) -->
 <body class="pagina-dashboard">
 
-    <!-- ===================== BARRA DE CIMA ===================== -->
-    <header class="dash-topo">
-        <div class="container dash-topo-inner">
-            <a href="index.html" class="dash-logo">EDUPLAN</a>
+    <!-- A página tem DUAS partes lado a lado:
+         1. o menu lateral azul (sidebar)
+         2. a área de conteúdo (barra de cima + painel) -->
+    <div class="painel-layout">
 
-            <!-- Nome do professor + botão Sair -->
-            <div class="dash-usuario">
-                <span class="material-symbols-outlined">account_circle</span>
-                <!-- O JavaScript escreve o nome aqui -->
-                <span id="nome-topo"></span>
-                <!-- type="button" = botão comum, não envia formulário -->
-                <button type="button" class="btn btn-entrar" id="btn-sair">
+        <!-- ===================================================
+             1. MENU LATERAL (SIDEBAR)
+             <aside> = conteúdo que fica "ao lado" do principal
+             =================================================== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <a href="index.html" class="sidebar-logo">
+                <span class="material-symbols-outlined">menu_book</span>
+                <div>
+                    <strong>EduPlan</strong>
+                    <small>Gestão Pedagógica</small>
+                </div>
+            </a>
+
+            <!-- Botão ✕ para fechar o menu. Só aparece no celular (veja o CSS) -->
+            <button type="button" class="botao-icone sidebar-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Menu de navegação. <nav> = tag semântica para menus.
+                 As páginas que ainda não existem estão com href="#".
+                 A classe "ativo" marca a página em que estamos -->
+            <nav>
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard.html" class="ativo"><span class="material-symbols-outlined">dashboard</span> Dashboard</a></li>
+                    <li><a href="disciplinas.html"><span class="material-symbols-outlined">book_2</span> Disciplinas</a></li>
+                    <li><a href="atividades.html"><span class="material-symbols-outlined">assignment</span> Atividades</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">description</span> Planos de Aula</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">group</span> Turmas</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">calendar_month</span> Calendário</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">folder</span> Recursos</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">bar_chart</span> Relatórios</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">target</span> BNCC</a></li>
+                    <li><a href="#"><span class="material-symbols-outlined">settings</span> Configurações</a></li>
+                </ul>
+            </nav>
+
+            <!-- Rodapé do menu: quem está logado + botão Sair.
+                 Os <span> vazios recebem os dados do Supabase (veja dashboard.js) -->
+            <div class="sidebar-rodape">
+                <div class="sidebar-usuario">
+                    <span class="avatar" id="avatar-sidebar">?</span>
+                    <div>
+                        <strong id="nome-sidebar"></strong>
+                        <small id="email-sidebar"></small>
+                    </div>
+                </div>
+
+                <!-- type="button" = botão comum (não envia formulário) -->
+                <button type="button" class="sidebar-sair" id="btn-sair">
                     <span class="material-symbols-outlined">logout</span>
                     Sair
                 </button>
             </div>
+        </aside>
+
+
+        <!-- ===================================================
+             2. ÁREA DE CONTEÚDO
+             =================================================== -->
+        <div class="area">
+
+            <!-- ---------- Barra de cima ---------- -->
+            <header class="barra-topo">
+                <!-- Botão ☰: no celular, abre e fecha o menu lateral -->
+                <button type="button" class="botao-icone" id="btn-menu-lateral" aria-label="Abrir menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <!-- Campo de busca (por enquanto só visual) -->
+                <label class="busca">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="search" placeholder="Buscar (disciplinas, atividades, planos...)">
+                </label>
+
+                <!-- Notificações e avatar, empurrados para a direita -->
+                <div class="barra-topo-direita">
+                    <button type="button" class="botao-icone notificacao" aria-label="Notificações">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <!-- A bolinha vermelha com o número -->
+                        <span class="notificacao-numero">3</span>
+                    </button>
+                    <span class="avatar" id="avatar-topo">?</span>
+                </div>
+            </header>
+
+            <!-- ---------- Conteúdo principal ---------- -->
+            <main class="painel">
+
+                <!-- Saudação: o nome vem do Supabase -->
+                <h1 class="saudacao">Olá, <span id="nome-usuario"></span>! 👋</h1>
+                <p class="saudacao-texto">Visão geral das suas atividades pedagógicas</p>
+
+                <!-- ===== 4 CARTÕES DE RESUMO =====
+                     Por enquanto os números são fixos. Numa próxima etapa
+                     eles virão do banco de dados do Supabase -->
+                <section class="resumo">
+                    <article class="resumo-card">
+                        <span class="resumo-icone azul"><span class="material-symbols-outlined">book_2</span></span>
+                        <div>
+                            <p class="resumo-titulo">Disciplinas</p>
+                            <strong class="resumo-numero">5</strong>
+                            <p class="resumo-legenda">Total cadastradas</p>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <span class="resumo-icone verde"><span class="material-symbols-outlined">assignment</span></span>
+                        <div>
+                            <p class="resumo-titulo">Total de Atividades</p>
+                            <strong class="resumo-numero">28</strong>
+                            <p class="resumo-legenda">Total cadastradas</p>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <span class="resumo-icone laranja"><span class="material-symbols-outlined">schedule</span></span>
+                        <div>
+                            <p class="resumo-titulo">Aguardando</p>
+                            <strong class="resumo-numero">7</strong>
+                            <p class="resumo-legenda">Para hoje</p>
+                        </div>
+                    </article>
+
+                    <article class="resumo-card">
+                        <span class="resumo-icone verde"><span class="material-symbols-outlined">check_circle</span></span>
+                        <div>
+                            <p class="resumo-titulo">Planejadas</p>
+                            <strong class="resumo-numero">12</strong>
+                            <p class="resumo-legenda">Esta semana</p>
+                        </div>
+                    </article>
+                </section>
+
+
+                <!-- ===== LINHA 1: Próximas Atividades + Calendário ===== -->
+                <div class="linha">
+
+                    <!-- Bloco: Próximas Atividades -->
+                    <section class="bloco">
+                        <div class="bloco-topo">
+                            <h2>Próximas Atividades</h2>
+                            <a href="atividades.html">Ver todas</a>
+                        </div>
+
+                        <ul class="lista-proximas">
+                            <li>
+                                <!-- A "caixinha" com o dia e o mês -->
+                                <span class="data-caixa"><strong>15</strong> MAI</span>
+                                <div class="item-texto">
+                                    <strong>Modelagem do Banco de Dados</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <!-- Etiqueta colorida: a classe "laranja" muda a cor -->
+                                <span class="etiqueta laranja">Amanhã</span>
+                            </li>
+                            <li>
+                                <span class="data-caixa"><strong>16</strong> MAI</span>
+                                <div class="item-texto">
+                                    <strong>Normalização de Dados</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="etiqueta">Sexta-feira</span>
+                            </li>
+                            <li>
+                                <span class="data-caixa"><strong>17</strong> MAI</span>
+                                <div class="item-texto">
+                                    <strong>Consultas SQL Básicas</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="etiqueta">Sábado</span>
+                            </li>
+                            <li>
+                                <span class="data-caixa"><strong>20</strong> MAI</span>
+                                <div class="item-texto">
+                                    <strong>Relacionamentos</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="etiqueta">Terça-feira</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Bloco: Calendário.
+                         Os dias NÃO estão escritos aqui: o JavaScript monta o mês
+                         dentro da <div id="calendario-dias"> -->
+                    <section class="bloco">
+                        <div class="bloco-topo">
+                            <h2>Calendário</h2>
+                            <a href="#">Ver calendário</a>
+                        </div>
+
+                        <!-- Setas para trocar o mês + nome do mês -->
+                        <div class="calendario-topo">
+                            <button type="button" class="botao-icone" id="mes-anterior" aria-label="Mês anterior">
+                                <span class="material-symbols-outlined">chevron_left</span>
+                            </button>
+                            <strong id="calendario-titulo"></strong>
+                            <button type="button" class="botao-icone" id="mes-seguinte" aria-label="Próximo mês">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                            </button>
+                        </div>
+
+                        <!-- Letras dos dias da semana (fixas) -->
+                        <div class="calendario-grade semana">
+                            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                        </div>
+
+                        <!-- Os números dos dias entram aqui pelo JavaScript -->
+                        <div class="calendario-grade" id="calendario-dias"></div>
+
+                        <!-- Legenda das cores -->
+                        <ul class="calendario-legenda">
+                            <li><span class="bolinha verde"></span> Provas</li>
+                            <li><span class="bolinha laranja"></span> Prazos</li>
+                            <li><span class="bolinha roxo"></span> Eventos</li>
+                        </ul>
+                    </section>
+                </div>
+
+
+                <!-- ===== LINHA 2: Disciplinas + Atividades Recentes ===== -->
+                <div class="linha">
+
+                    <!-- Bloco: Disciplinas -->
+                    <section class="bloco">
+                        <div class="bloco-topo">
+                            <h2>Disciplinas</h2>
+                            <a href="disciplinas.html">Ver todas</a>
+                        </div>
+
+                        <ul class="lista">
+                            <li>
+                                <span class="item-icone azul"><span class="material-symbols-outlined">database</span></span>
+                                <div class="item-texto">
+                                    <strong>Banco de Dados</strong>
+                                    <small>3º Ano • Técnico em Informática</small>
+                                </div>
+                                <span class="etiqueta">8 atividades</span>
+                            </li>
+                            <li>
+                                <span class="item-icone roxo"><span class="material-symbols-outlined">web</span></span>
+                                <div class="item-texto">
+                                    <strong>Programação Web</strong>
+                                    <small>2º Ano • Técnico em Informática</small>
+                                </div>
+                                <span class="etiqueta">6 atividades</span>
+                            </li>
+                            <li>
+                                <span class="item-icone laranja"><span class="material-symbols-outlined">code</span></span>
+                                <div class="item-texto">
+                                    <strong>Algoritmos</strong>
+                                    <small>1º Ano • Técnico em Informática</small>
+                                </div>
+                                <span class="etiqueta">5 atividades</span>
+                            </li>
+                            <li>
+                                <span class="item-icone azul"><span class="material-symbols-outlined">lan</span></span>
+                                <div class="item-texto">
+                                    <strong>Redes de Computadores</strong>
+                                    <small>3º Ano • Técnico em Informática</small>
+                                </div>
+                                <span class="etiqueta">4 atividades</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Bloco: Atividades Recentes -->
+                    <section class="bloco">
+                        <div class="bloco-topo">
+                            <h2>Atividades Recentes</h2>
+                            <a href="atividades.html">Ver todas</a>
+                        </div>
+
+                        <ul class="lista">
+                            <li>
+                                <span class="item-icone azul"><span class="material-symbols-outlined">description</span></span>
+                                <div class="item-texto">
+                                    <strong>Modelagem do Banco de Dados</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="item-data">14/05/2024</span>
+                            </li>
+                            <li>
+                                <span class="item-icone verde"><span class="material-symbols-outlined">table_chart</span></span>
+                                <div class="item-texto">
+                                    <strong>Normalização de Dados</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="item-data">13/05/2024</span>
+                            </li>
+                            <li>
+                                <span class="item-icone verde"><span class="material-symbols-outlined">assignment</span></span>
+                                <div class="item-texto">
+                                    <strong>Consultas SQL Básicas</strong>
+                                    <small>Banco de Dados • 3º Ano</small>
+                                </div>
+                                <span class="item-data">12/05/2024</span>
+                            </li>
+                            <li>
+                                <span class="item-icone rosa"><span class="material-symbols-outlined">html</span></span>
+                                <div class="item-texto">
+                                    <strong>Introdução ao HTML</strong>
+                                    <small>Programação Web • 2º Ano</small>
+                                </div>
+                                <span class="item-data">10/05/2024</span>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+
+                <!-- ===== DICA DO DIA ===== -->
+                <section class="bloco dica">
+                    <span class="dica-icone"><span class="material-symbols-outlined">lightbulb</span></span>
+                    <div class="dica-texto">
+                        <h2>Dica do dia</h2>
+                        <p>Utilize a integração com a BNCC para encontrar rapidamente as habilidades relacionadas ao tema da sua aula.</p>
+                    </div>
+                    <!-- Reaproveitamos as classes de botão do site (style.css) -->
+                    <a href="#" class="btn btn-contorno">
+                        Explorar BNCC
+                        <span class="material-symbols-outlined">open_in_new</span>
+                    </a>
+                </section>
+
+            </main>
         </div>
-    </header>
+    </div>
 
-    <!-- ===================== CONTEÚDO DO DASHBOARD ===================== -->
-    <main class="container dash">
-
-        <!-- Saudação. O <span> vazio recebe o nome vindo do Supabase -->
-        <h1>Olá, <span id="nome-usuario"></span>!</h1>
-        <p class="dash-subtitulo">Aqui está o resumo do seu dia.</p>
-
-        <!-- Três cartões de resumo. Por enquanto os números são fixos (0).
-             Nas próximas etapas eles virão do banco de dados -->
-        <div class="dash-cards">
-            <article class="dash-card">
-                <span class="material-symbols-outlined">description</span>
-                <div>
-                    <strong>0</strong>
-                    <p>Planos de aula</p>
-                </div>
-            </article>
-            <article class="dash-card">
-                <span class="material-symbols-outlined">assignment</span>
-                <div>
-                    <strong>0</strong>
-                    <p>Atividades salvas</p>
-                </div>
-            </article>
-            <article class="dash-card">
-                <span class="material-symbols-outlined">checklist</span>
-                <div>
-                    <strong>0</strong>
-                    <p>Pendências</p>
-                </div>
-            </article>
-        </div>
-
-        <!-- Dados da conta: mostram que as informações vieram mesmo do Supabase -->
-        <section class="dash-box">
-            <h2>Seus dados</h2>
-            <ul class="dash-dados">
-                <li><strong>E-mail:</strong> <span id="email-usuario"></span></li>
-                <li><strong>Onde leciona:</strong> <span id="nivel-usuario"></span></li>
-            </ul>
-        </section>
-
-    </main>
-
-    <!-- ===================== SCRIPTS (NOVO) =====================
+    <!-- ===================== SCRIPTS =====================
          A ORDEM IMPORTA! Cada arquivo usa algo do arquivo anterior:
          1. A biblioteca oficial do Supabase (vem da internet)
          2. supabase.js: cria a conexão com o NOSSO projeto
-         3. O JavaScript desta página, que usa a conexão -->
+         3. painel.js: proteção da página, Sair e menu (comum a todas as páginas)
+         4. dashboard.js: o que é SÓ desta página (o calendário) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
+    <script src="./js/painel.js"></script>
     <script src="./js/dashboard.js"></script>
 </body>
 </html>
